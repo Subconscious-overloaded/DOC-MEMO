@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data — pilot data is confidential and must never be committed
+data/
+corpus/
+*.pdf
+*.xlsx
+*.pptx
+*.wav
+*.mp3
+*.m4a
+annotations/
+
+# Models / weights
+models/
+*.gguf
+*.safetensors
+*.bin
+
+# Local config & secrets
+.env
+*.local.yaml
+config/secrets.*
+
+# Node / frontend
+node_modules/
+dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
+logs/
