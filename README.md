@@ -3,8 +3,8 @@
 **An offline multimodal assistant for engineering knowledge.**
 
 Engineering project (PI) 2027 — Télécom Physique Strasbourg, with BRITSCH / HAGER / VU.
-Status: **design phase** — this repository currently contains documentation and architecture
-decisions. No code yet.
+Status: **skeleton phase** — core data model, storage, parsers, extraction engine and CLI
+are in place; comparison engine, UI and eval harness come next (see docs/04-plan-and-worksplit.md).
 
 ## What it does
 
@@ -31,23 +31,49 @@ automatic regulatory certification.
 | Languages | French and English (documents + audio) |
 | Team / budget | 3 students × 200 h (PI), Feb → Jun 2027; possible PFE follow-up |
 
+## Quick start (from zero)
+
+Full guide: **`docs/05-install.md`** (venv → Ollama/vLLM → whisper.cpp → first run →
+offline packaging). Short version:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"              # add "serve" extra for vLLM, "audio" for faster-whisper
+cp config/fields.example.yaml config/fields.yaml   # edit the R1 field list
+doc-memo init
+# drop files into data/ingest/, then:
+doc-memo ingest
+doc-memo extract                     # needs a local LLM endpoint (Ollama or vLLM)
+doc-memo status
+pytest -q                            # core tests
+```
+
 ## Repository layout
 
 ```
 DOC-MEMO/
 ├── README.md                 ← you are here
+├── pyproject.toml            ← deps, extras (dev/serve/audio), CLI entry point
+├── .env.example              ← LLM endpoint + whisper.cpp overrides
+├── config/
+│   └── fields.example.yaml   ← configurable extraction field list (deliverable 2)
 ├── docs/
 │   ├── 00-project-brief.md   ← client brief (summary + pointers)
 │   ├── 01-architecture.md    ← system design: pipeline, components, data model
 │   ├── 02-tech-stack.md      ← chosen libraries, models, serving, VRAM budget
 │   ├── 03-feasibility.md     ← effort estimates, risks, mitigations, open questions
-│   └── decisions/            ← architecture decision records (ADRs)
-│       ├── ADR-001-offline-first.md
-│       ├── ADR-002-model-serving.md
-│       ├── ADR-003-document-parsing.md
-│       ├── ADR-004-storage-and-traceability.md
-│       └── ADR-005-ui.md
-└── (code to come — see docs/04-plan-and-worksplit.md)
+│   ├── 04-plan-and-worksplit.md
+│   ├── 05-install.md         ← from-zero install guide (Ollama, vLLM, whisper.cpp, offline)
+│   └── decisions/            ← architecture decision records (ADRs 001–005)
+├── src/doc_memo/
+│   ├── models.py             ← SourceUnit + Locator + FieldExtraction (traceability contract)
+│   ├── config.py             ← config-driven LLM endpoint, paths, FieldSpec
+│   ├── store.py              ← SQLite schema + store (files, units, extractions, jobs)
+│   ├── parsers.py            ← PDF (Docling), Excel (openpyxl), PPTX, audio (whisper.cpp)
+│   ├── extraction.py         ← guided-JSON extraction + evidence verification (anti-hallucination)
+│   ├── pipeline.py           ← ingest/extract orchestration
+│   └── cli.py                ← doc-memo CLI (init/ingest/extract/fields/status)
+└── tests/                    ← core tests (run without GPU or heavy deps)
 ```
 
 ## Reading order
@@ -56,7 +82,8 @@ DOC-MEMO/
 2. `docs/01-architecture.md` — how we plan to build it.
 3. `docs/02-tech-stack.md` — which tools and models, and why.
 4. `docs/03-feasibility.md` — can 3 students do this in 600 h? Risks.
-5. `docs/decisions/` — the reasoning behind each key choice (update via ADRs).
+5. `docs/05-install.md` — how to install and run everything from zero.
+6. `docs/decisions/` — the reasoning behind each key choice (update via ADRs).
 
 ## Milestones (from the brief)
 
