@@ -1,0 +1,62 @@
+"""Example extraction field list (deliverable 2 — to be replaced with the R1-agreed list).
+
+Copy to config/fields.yaml and edit with the supervisors. Field keys are stable machine
+identifiers; labels are shown in the UI. 'applies_to' limits which source types a field
+is extracted from (keeps prompts focused and avoids nonsense fields on audio).
+"""
+
+fields:
+  - key: document_reference
+    label: "Reference du document / Document reference"
+    description: "Official document reference or number (e.g. SPEC-2027-014, NF EN 12232)."
+    type: string
+    applies_to: [pdf, powerpoint]
+
+  - key: revision_label
+    label: "Indice / Revision"
+    description: "Revision index or version of this document (e.g. 'B', 'v2.1', '2027-03-01')."
+    type: string
+    applies_to: [pdf, powerpoint]
+
+  - key: pressure_rating
+    label: "Pression nominale / Rated pressure"
+    description: "Nominal or design pressure value with its unit. Report the unit exactly."
+    type: number
+    unit: "bar"
+    applies_to: [pdf, excel, powerpoint]
+
+  - key: temperature_limit
+    label: "Température limite / Temperature limit"
+    description: "Maximum operating temperature with its unit."
+    type: number
+    unit: "°C"
+    applies_to: [pdf, excel, powerpoint]
+
+  - key: material_grade
+    label: "Grade matière / Material grade"
+    description: "Material designation (e.g. 'AISI 316L', 'P235GH')."
+    type: string
+    applies_to: [pdf, excel]
+
+  - key: safety_class
+    label: "Classe de sécurité / Safety class"
+    description: "Safety or hazard classification if stated."
+    type: enum
+    enum_values: ["none", "A", "B", "C", "other"]
+    applies_to: [pdf, powerpoint]
+
+  - key: decision_made
+    label: "Décision / Decision"
+    description: >
+      A decision explicitly taken in the meeting (agreement, approval, choice between
+      options). One entry per decision.
+    type: string
+    applies_to: [audio]
+
+  - key: action_item
+    label: "Action à faire / Action item"
+    description: >
+      A concrete task assigned to a person or team, with deadline if stated. One entry per
+      action item.
+    type: string
+    applies_to: [audio]

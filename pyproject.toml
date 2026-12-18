@@ -1,0 +1,54 @@
+[project]
+name = "doc-memo"
+version = "0.1.0"
+description = "DOC-MEMO: offline multimodal assistant for engineering knowledge (PI 2027, TPS/BRITSCH-HAGER-VU)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "openai>=1.40",          # client for the local OpenAI-compatible endpoint (Ollama/vLLM)
+    "docling>=2.10",         # PDF parsing (layout, tables, bboxes)
+    "openpyxl>=3.1",         # Excel cell-level access
+    "python-pptx>=0.6.23",   # PowerPoint slide/shape access
+    "lancedb>=0.13",         # embedded vector store
+    "typer>=0.12",           # CLI
+    "rich>=13.0",            # pretty CLI output
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+# Heavy GPU serving stack — install ONLY on machines with NVIDIA drivers (see docs/05)
+serve = [
+    "vllm>=0.6.3",
+]
+# Audio pipeline (whisper.cpp is used via subprocess; faster-whisper is the alternative)
+audio = [
+    "faster-whisper>=1.0",
+]
+
+[project.scripts]
+doc-memo = "doc_memo.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doc_memo"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
