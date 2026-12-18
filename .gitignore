@@ -27,6 +27,7 @@ models/
 
 # Local config & secrets
 .env
+config/fields.yaml
 *.local.yaml
 config/secrets.*
 
